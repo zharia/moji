@@ -24,7 +24,7 @@ install an application, renderer, language layer, or scientific stack.
 
 ## Layers
 
-Planned implementation areas: width, boundary, index, slice, mapping, text-view, and property adapters built on Mojo 1.0 grapheme iteration.
+Planned implementation areas: width, boundary, index, slice, mapping, text-view, and property adapters built on Mojo 1.2 grapheme iteration.
 
 `TextIndex` is the opt-in owned path for repeated scalar-coordinate queries. It
 scans UTF-8 once and retains boundary offsets only when the text is non-ASCII;
@@ -57,7 +57,7 @@ UTF-8 code-point-boundary validation, and safe slicing. It deliberately does
 not claim grapheme safety; semantic index conversions will build above it.
 
 `ByteRange` validates nonnegative, ordered endpoints at construction and then
-serves non-raising reads directly from its underscore-prefixed storage. Mojo 1.0
+serves non-raising reads directly from its underscore-prefixed storage. Mojo 1.2
 does not enforce field privacy, so direct mutation of that storage is out of
 contract. Callers doing unusual low-level mutation can use the explicit raising
 `validate()` method as a checkpoint. Construction from two trusted `ByteOffset`
