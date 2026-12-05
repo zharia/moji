@@ -19,8 +19,8 @@ jobs:
           pixi-version: v0.76.2
           run-install: false
           cache: false
-      - name: Resolve and export Pixi lock
-        run: pixi lock
+      - name: Verify committed Pixi lock
+        run: pixi install --locked
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: mojo-1.2.0-pixi-lock
