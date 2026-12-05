@@ -10,7 +10,7 @@ events and require the full locked test suite.
 ## Grapheme segmentation
 
 All public grapheme operations, including `GraphemeBoundaryIndex`, delegate to
-the **Mojo 1.0.0 standard library**. This compiler pin is the segmentation
+the **Mojo 1.2.0 standard library**. This compiler pin is the segmentation
 version contract. The independent terminal-width tables use Unicode 17.0.0;
 that does not imply the compiler implements every Unicode 17.0.0 boundary.
 Moji applies no locale, editor, or terminal-specific segmentation tailoring.
@@ -30,7 +30,7 @@ compatibility differences are accepted explicitly to preserve existing APIs:
 | 787, 789–790 | Splits Balinese conjuncts at some consonants | Joins them under GB9c |
 | 788, 791–792 | Splits Khmer conjuncts at some consonants | Joins them under GB9c |
 
-[`grapheme-exceptions-mojo-1.0.0.txt`](../tests/fixtures/grapheme-exceptions-mojo-1.0.0.txt)
+[`grapheme-exceptions-mojo-1.2.0.txt`](../tests/fixtures/grapheme-exceptions-mojo-1.2.0.txt)
 records each exact source line, observed UTF-8 boundary list, and rationale.
 These are documented upstream version mismatches, **not** claims that the
 Unicode defaults are incorrect or deliberate linguistic tailoring. No case is
