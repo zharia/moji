@@ -57,7 +57,7 @@ pixi run --locked format-check
 The flake uses a Nixpkgs input on the nixos-26.11 release branch. The
 **Lock Nix flake** GitHub Actions workflow creates and commits `flake.lock`
 when the flake definition or lock workflow is first introduced. The lockfile
-must be committed; CI deliberately skips flake evaluation until it exists.
+must be committed before the Nix validation job can pass.
 
 For a local bootstrap, or when updating the input deliberately:
 
