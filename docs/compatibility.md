@@ -22,7 +22,8 @@ grapheme APIs. It checks cluster counts, spans, all exact byte boundaries,
 every interior-byte rejection, and every half-open cluster slice. The
 version-specific exception file records each accepted divergence from the
 official Unicode corpus. The Mojo 1.0.0 profile remains preserved separately
-as historical evidence; the Mojo 1.2.0 profile is independently validated.
+as historical evidence; the Mojo 1.2.0 profile is independently validated and
+currently records nine exact standard-library divergences.
 No corpus case is skipped. Every exception must match its recorded boundaries;
 new mismatches, changed exceptions, unused exceptions, and exceptions that now
 match Unicode fail the test.
