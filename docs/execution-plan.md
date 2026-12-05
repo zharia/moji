@@ -22,7 +22,7 @@ whether they operate on bytes, code points, graphemes, or display columns.
 
 Every work item must satisfy all applicable gates:
 
-- `pixi run check` passes with Mojo 1.0.0 and the checked-in lockfile.
+- `pixi run check` passes with Mojo 1.2.0 and the checked-in lockfile.
 - New fallible behavior has rejection tests as well as success tests.
 - Unicode behavior covers empty input, ASCII, combining marks, emoji, CJK, and
   endpoints inside multi-byte code points where relevant.
