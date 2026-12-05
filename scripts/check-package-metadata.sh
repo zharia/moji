@@ -24,7 +24,7 @@ if [[ ! -f "$index_json" ]]; then
 fi
 
 compiler_dependencies="$(grep -o '"mojo-compiler[^"]*"' "$index_json" || true)"
-if [[ "$compiler_dependencies" != '"mojo-compiler ==1.0.0"' ]]; then
-  echo "expected one exact mojo-compiler ==1.0.0 runtime dependency; found: ${compiler_dependencies:-none}" >&2
+if [[ "$compiler_dependencies" != '"mojo-compiler ==1.2.0"' ]]; then
+  echo "expected one exact mojo-compiler ==1.2.0 runtime dependency; found: ${compiler_dependencies:-none}" >&2
   exit 1
 fi
