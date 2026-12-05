@@ -32,7 +32,7 @@ jobs:
       - name: Commit lockfile when changed
         run: |
           set -euo pipefail
-          if git diff --quiet -- flake.lock; then
+          if git ls-files --error-unmatch flake.lock >/dev/null 2>&1 && git diff --quiet -- flake.lock; then
             echo "flake.lock is already current"
             exit 0
           fi
