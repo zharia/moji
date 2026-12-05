@@ -137,7 +137,7 @@ def slice_graphemes(
     return String(text[byte=start_byte:byte_offset])
 
 
-struct GraphemeSpan[mut: Bool, //, origin: Origin[mut=mut]](Copyable, Equatable):
+struct GraphemeSpan[origin: ImmOrigin](Copyable, Equatable):
     """A borrowed extended grapheme cluster and its UTF-8 byte range."""
 
     var _byte_range: ByteRange
@@ -159,9 +159,7 @@ struct GraphemeSpan[mut: Bool, //, origin: Origin[mut=mut]](Copyable, Equatable)
         return self._byte_range == other._byte_range and self._text == other._text
 
 
-struct GraphemeSpanIterator[mut: Bool, //, origin: Origin[mut=mut]](
-    Copyable, Iterable, Iterator
-):
+struct GraphemeSpanIterator[origin: ImmOrigin](Copyable, Iterable, Iterator):
     """Iterate over borrowed grapheme clusters with source byte ranges."""
 
     comptime IteratorType[
@@ -189,7 +187,7 @@ struct GraphemeSpanIterator[mut: Bool, //, origin: Origin[mut=mut]](
 
 
 def grapheme_spans[
-    mut: Bool, //, origin: Origin[mut=mut]
+    origin: ImmOrigin
 ](text: StringSlice[origin]) -> GraphemeSpanIterator[origin]:
     """Return a non-raising iterator over borrowed extended grapheme spans.
 

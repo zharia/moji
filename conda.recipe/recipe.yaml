@@ -1,5 +1,5 @@
 context:
-  version: "0.1.0"
+  version: "0.2.0"
 
 package:
   name: mojo-moji
@@ -15,11 +15,11 @@ build:
 
 requirements:
   build:
-    - mojo-compiler ==1.0.0
+    - mojo-compiler ==1.2.0
   host:
-    - mojo-compiler ==1.0.0
+    - mojo-compiler ==1.2.0
   run:
-    - mojo-compiler ==1.0.0
+    - mojo-compiler ==1.2.0
 
 tests:
   - script:
@@ -29,8 +29,8 @@ tests:
         - test_package.mojo
 
 about:
-  homepage: https://github.com/Ameyanagi/moji
-  repository: https://github.com/Ameyanagi/moji
+  homepage: https://github.com/zharia/moji
+  repository: https://github.com/zharia/moji
   license: MIT OR Apache-2.0
   license_file:
     - LICENSE-MIT

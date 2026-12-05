@@ -4,6 +4,11 @@ set -euo pipefail
 
 package_name="mojo-moji"
 version="$(sed -n 's/^version = "\([^"]*\)"$/\1/p' pixi.toml)"
+mojo_version="$(sed -n 's/^mojo = "==\([^"]*\)"$/\1/p' pixi.toml)"
+[[ "$mojo_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || {
+  echo "workspace must pin one exact stable Mojo compiler version" >&2
+  exit 1
+}
 package_paths="$(find output -type f -name "${package_name}-${version}-*.conda" -print)"
 package_count="$(printf '%s\n' "$package_paths" | sed '/^$/d' | wc -l | tr -d ' ')"
 
@@ -24,7 +29,8 @@ if [[ ! -f "$index_json" ]]; then
 fi
 
 compiler_dependencies="$(grep -o '"mojo-compiler[^"]*"' "$index_json" || true)"
-if [[ "$compiler_dependencies" != '"mojo-compiler ==1.0.0"' ]]; then
-  echo "expected one exact mojo-compiler ==1.0.0 runtime dependency; found: ${compiler_dependencies:-none}" >&2
+expected_compiler_dependency="\"mojo-compiler ==${mojo_version}\""
+if [[ "$compiler_dependencies" != "$expected_compiler_dependency" ]]; then
+  echo "expected one exact runtime ${expected_compiler_dependency}; found: ${compiler_dependencies:-none}" >&2
   exit 1
 fi

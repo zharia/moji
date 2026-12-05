@@ -1,9 +1,12 @@
+# Compiler milestone: exact Mojo 1.2.0; keep pixi.lock regenerated with Pixi.
+# Lock resolution is performed before installation in the dedicated CI job.
+# The committed lock remains the authoritative environment specification.
 [workspace]
 authors = ["Ameyanagi <contact@ameyanagi.com>"]
 channels = ["https://conda.modular.com/max", "conda-forge"]
 name = "moji"
 platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
-version = "0.1.0"
+version = "0.2.0"
 
 [tasks]
 benchmark-graphemes = { cmd = ".pixi/bench-grapheme-index", depends-on = ["benchmark-graphemes-build"], description = "Measure owned grapheme indexing and repeated cursor lookups" }
@@ -21,5 +24,5 @@ readme-check = { cmd = "bash scripts/check-readme.sh", description = "Compile th
 test = { cmd = "bash scripts/test.sh", description = "Run all Mojo TestSuite files" }
 
 [dependencies]
-mojo = "==1.0.0"
+mojo = "==1.2.0"
 rattler-build = ">=0.74,<0.75"

@@ -5,14 +5,23 @@ and uses semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade the exact compiler and precompiled package contract to Mojo 1.2.0;
+  the corresponding compiler-specific package version is `0.2.0`.
+- Preserve the Mojo 1.0.0 Unicode compatibility profile and establish an
+  independently validated Mojo 1.2.0 profile.
+- Adapt borrowed grapheme span lifetimes to Mojo 1.2.0's immutable
+  `StringSpan` / `ImmOrigin` model without introducing copies.
+
 ### Added
 
 - `GraphemeBoundaryIndex` for owned immutable text with O(1) cluster-to-byte
   and range lookup, O(log n) exact byte-to-cluster conversion, and borrowed
   text/slice views. Existing streaming segmentation remains unchanged.
 - Mandatory Unicode 17.0.0 GraphemeBreakTest coverage for all public grapheme
-  operations, with pinned fixture/license bytes and nine exact, documented
-  Mojo 1.0.0 compatibility exceptions.
+  operations, with pinned fixture/license bytes and version-specific, exact
+  compiler compatibility exceptions.
 - Reproducible small/long CJK and emoji cursor lookup benchmarks.
 
 ## [0.1.0] - 2026-08-22
@@ -55,5 +64,5 @@ and uses semantic versioning.
 - Merge every transitively connected source-range component while preserving
   contributor order and one-byte gaps in `MappedText` queries.
 
-[Unreleased]: https://github.com/Ameyanagi/moji/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Ameyanagi/moji/releases/tag/v0.1.0
+[Unreleased]: https://github.com/zharia/moji/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/zharia/moji/releases/tag/v0.1.0

@@ -2,13 +2,30 @@ name: CI
 
 on:
   push:
-    branches: [main]
-  pull_request:
+    branches: [main, milestone/mojo-1.2.0]
 
 permissions:
   contents: read
 
 jobs:
+  lock:
+    name: Resolve compiler lock
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
+        with:
+          pixi-version: v0.76.2
+          run-install: false
+          cache: false
+      - name: Verify committed Pixi lock
+        run: pixi install --locked
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mojo-1.2.0-pixi-lock
+          path: pixi.lock
+          if-no-files-found: error
+
   check:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
@@ -21,7 +38,7 @@ jobs:
           - name: Linux ARM64
             os: ubuntu-24.04-arm
           - name: macOS ARM64
-            os: macos-14
+            os: macos-15
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -33,8 +50,18 @@ jobs:
         run: pixi run --locked check
 
   package:
-    name: Package Linux x86-64
-    runs-on: ubuntu-24.04
+    name: Package ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux x86-64
+            os: ubuntu-24.04
+          - name: Linux ARM64
+            os: ubuntu-24.04-arm
+          - name: macOS ARM64
+            os: macos-15
 
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7

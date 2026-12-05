@@ -27,11 +27,12 @@ jobs:
           [[ "$(git cat-file -t "$GITHUB_REF")" == "tag" ]]
           [[ "$(git rev-parse "${GITHUB_REF}^{commit}")" == "$GITHUB_SHA" ]]
           git merge-base --is-ancestor "$GITHUB_SHA" refs/remotes/origin/main
-          [[ "$(sed -n 's/^mojo = "\([^"]*\)"$/\1/p' pixi.toml)" == "==1.0.0" ]]
-          [[ "$(grep -c '^    - mojo-compiler ==1\.0\.0$' conda.recipe/recipe.yaml)" -eq 3 ]]
+          workspace_mojo="$(sed -n 's/^mojo = "\([^"]*\)"$/\1/p' pixi.toml)"
+          [[ "$workspace_mojo" =~ ^==[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$(grep -Fc "    - mojo-compiler ${workspace_mojo}" conda.recipe/recipe.yaml)" -eq 3 ]]
           [[ "$(grep -c '^    - mojo-compiler ' conda.recipe/recipe.yaml)" -eq 3 ]]
           for section in build host run; do
-            awk -v wanted="$section" '
+            awk -v wanted="$section" -v expected="    - mojo-compiler ${workspace_mojo}" '
               $0 == "requirements:" { in_requirements = 1; next }
               in_requirements && /^[^ ]/ { in_requirements = 0 }
               in_requirements && /^  [[:alnum:]_-]+:$/ {
@@ -40,7 +41,7 @@ jobs:
               }
               in_requirements && current == wanted && /^    - mojo-compiler / {
                 total += 1
-                if ($0 == "    - mojo-compiler ==1.0.0") exact += 1
+                if ($0 == expected) exact += 1
               }
               END { exit !(total == 1 && exact == 1) }
             ' conda.recipe/recipe.yaml
@@ -60,7 +61,7 @@ jobs:
           - name: Linux ARM64
             os: ubuntu-24.04-arm
           - name: macOS ARM64
-            os: macos-14
+            os: macos-15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2

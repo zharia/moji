@@ -17,7 +17,7 @@ struct GraphemeBoundaryIndex(Copyable, Equatable):
     convention; direct mutation is out of contract, with `validate()` available
     as an explicit checkpoint.
 
-    Segmentation follows the pinned Mojo 1.0.0 standard library, checked against
+    Segmentation follows the pinned Mojo 1.2.0 standard library, checked against
     Unicode 17.0.0 GraphemeBreakTest; see docs/compatibility.md for its profile.
     """
 
