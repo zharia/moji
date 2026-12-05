@@ -1,3 +1,4 @@
 # Exact Mojo 1.2.0 compatibility exceptions against Unicode 17.0.0.
 # These are upstream version mismatches, not locale or terminal tailoring.
 # Official fixture line;observed UTF-8 boundaries;reason
+771;0,9;U+2701 ZWJ U+2701 remains joined by the Mojo 1.2.0 standard library, while Unicode 17.0.0 expects a break before the final U+2701.
