@@ -37,7 +37,7 @@ pixi add mojo-moji
 Alternatively, work from a source checkout:
 
 ```sh
-git clone https://github.com/Ameyanagi/moji.git
+git clone https://github.com/zharia/moji.git
 cd moji
 pixi install --locked
 pixi run mojo run -I src your_file.mojo
@@ -125,7 +125,7 @@ scalar positions map directly through `MappedText.source_ranges_of_code_points()
 For repeated editor cursor lookups, cache grapheme boundaries:
 
 `GraphemeBoundaryIndex` is **unreleased and available from the current source
-checkout**. The published `mojo-moji==0.1.0` package does not include this API.
+checkout**. The `mojo-moji==0.2.0` release includes this API; `0.1.0` does not.
 
 ```mojo
 from moji import ByteOffset, GraphemeBoundaryIndex, GraphemeIndex
