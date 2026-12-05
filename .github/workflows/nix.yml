@@ -11,7 +11,6 @@ permissions:
 
 jobs:
   flake:
-    if: hashFiles('flake.lock') != ''
     name: Evaluate flake and development shell
     runs-on: ubuntu-24.04
     timeout-minutes: 30
