@@ -1,0 +1,42 @@
+name: Refresh Pixi lock
+
+on:
+  push:
+    branches: [milestone/mojo-1.2.0]
+    paths:
+      - pixi.toml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-pixi-lock-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  lock:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
+        with:
+          pixi-version: v0.76.2
+          cache: true
+      - name: Regenerate lockfile
+        run: pixi lock
+      - name: Commit lockfile when changed
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- pixi.lock; then
+            echo "pixi.lock is already current"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pixi.lock
+          git commit -m "build: refresh Pixi lock for Mojo 1.2.0"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
