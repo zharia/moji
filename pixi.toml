@@ -1,3 +1,4 @@
+# Compiler milestone: exact Mojo 1.2.0; keep pixi.lock regenerated with Pixi.
 [workspace]
 authors = ["Ameyanagi <contact@ameyanagi.com>"]
 channels = ["https://conda.modular.com/max", "conda-forge"]
