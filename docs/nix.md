@@ -74,8 +74,9 @@ Nixpkgs input deliberately, use:
 nix flake update nixpkgs
 ```
 
-The committed pixi.lock independently pins the Mojo and Conda environment.
-Updating one lockfile does not update the other.
+The committed `flake.lock` pins the exact Nixpkgs revision used by the host
+shell. The committed `pixi.lock` independently pins the Mojo and Conda
+environment. Updating one lockfile does not update the other.
 
 ## Scope
 
