@@ -18,8 +18,8 @@ and uses semantic versioning.
   and range lookup, O(log n) exact byte-to-cluster conversion, and borrowed
   text/slice views. Existing streaming segmentation remains unchanged.
 - Mandatory Unicode 17.0.0 GraphemeBreakTest coverage for all public grapheme
-  operations, with pinned fixture/license bytes and nine exact, documented
-  Mojo 1.0.0 compatibility exceptions.
+  operations, with pinned fixture/license bytes and version-specific, exact
+  compiler compatibility exceptions.
 - Reproducible small/long CJK and emoji cursor lookup benchmarks.
 
 ## [0.1.0] - 2026-08-22
