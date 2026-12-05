@@ -32,7 +32,7 @@ jobs:
           [[ "$(grep -Fc "    - mojo-compiler ${workspace_mojo}" conda.recipe/recipe.yaml)" -eq 3 ]]
           [[ "$(grep -c '^    - mojo-compiler ' conda.recipe/recipe.yaml)" -eq 3 ]]
           for section in build host run; do
-          awk -v wanted="$section" -v expected="    - mojo-compiler ${workspace_mojo}" \
+            awk -v wanted="$section" -v expected="    - mojo-compiler ${workspace_mojo}" '
               $0 == "requirements:" { in_requirements = 1; next }
               in_requirements && /^[^ ]/ { in_requirements = 0 }
               in_requirements && /^  [[:alnum:]_-]+:$/ {
