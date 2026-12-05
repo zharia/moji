@@ -11,6 +11,8 @@ and uses semantic versioning.
   the corresponding compiler-specific package version is `0.2.0`.
 - Preserve the Mojo 1.0.0 Unicode compatibility profile and establish an
   independently validated Mojo 1.2.0 profile.
+- Adapt borrowed grapheme span lifetimes to Mojo 1.2.0's immutable
+  `StringSpan` / `ImmOrigin` model without introducing copies.
 
 ### Added
 
