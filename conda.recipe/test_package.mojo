@@ -3,6 +3,7 @@ from moji import (
     ByteRange,
     CodePointIndex,
     DisplayColumn,
+    GraphemeBoundaryIndex,
     GraphemeIndex,
     MappedText,
     TextIndex,
@@ -23,5 +24,13 @@ def main() raises:
     assert_equal(text_width("北京 👨‍👩‍👧‍👦"), 7)
     assert_true(byte_offset_at_column("a界b", DisplayColumn(3)) == ByteOffset(4))
     assert_equal(TextIndex("a界b").byte_offset(CodePointIndex(2)).value(), 4)
+    var indexed_text = String("a界b")
+    var graphemes = GraphemeBoundaryIndex(indexed_text^)
+    assert_equal(graphemes.grapheme_count(), 3)
+    assert_equal(graphemes.byte_offset(GraphemeIndex(2)).value(), 4)
+    assert_equal(
+        String(graphemes.slice(GraphemeIndex(1), GraphemeIndex(2))),
+        "界",
+    )
     var origins: List[ByteRange] = [ByteRange(0, 3), ByteRange(0, 3)]
     assert_equal(MappedText("北", "be", origins).source_text(), "北")
