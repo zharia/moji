@@ -159,9 +159,7 @@ struct GraphemeSpan[origin: ImmOrigin](Copyable, Equatable):
         return self._byte_range == other._byte_range and self._text == other._text
 
 
-struct GraphemeSpanIterator[origin: ImmOrigin](
-    Copyable, Iterable, Iterator
-):
+struct GraphemeSpanIterator[origin: ImmOrigin](Copyable, Iterable, Iterator):
     """Iterate over borrowed grapheme clusters with source byte ranges."""
 
     comptime IteratorType[
