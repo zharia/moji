@@ -14,6 +14,11 @@ outcomes; the execution plan describes how to reach them.
 
 ## v0.2 — Usability
 
+The compiler-specific `0.2.0` package is first being used to deliver the
+Mojo 1.2.0 compatibility migration and publish the already-developed
+`GraphemeBoundaryIndex` API. That release does not, by itself, declare every
+usability outcome below complete.
+
 - Add ergonomic APIs only after v0.1 usage demonstrates repeated friction.
 - Expand examples and integration fixtures.
 - Publish the first modular-community recipe when the package is useful alone.
