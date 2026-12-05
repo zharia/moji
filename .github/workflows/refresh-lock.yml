@@ -26,7 +26,7 @@ jobs:
         with:
           pixi-version: v0.76.2
           run-install: false
-          cache: true
+          cache: false
       - name: Regenerate lockfile
         run: pixi lock
       - name: Commit lockfile when changed
