@@ -16,6 +16,7 @@ and uses semantic versioning.
 
 ### Added
 
+- Optional Nix flake development shell for Linux x86-64, Linux ARM64, and macOS ARM64, with Pixi retained as the authoritative Mojo/Conda environment manager.
 - `GraphemeBoundaryIndex` for owned immutable text with O(1) cluster-to-byte
   and range lookup, O(log n) exact byte-to-cluster conversion, and borrowed
   text/slice views. Existing streaming segmentation remains unchanged.

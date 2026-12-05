@@ -156,14 +156,27 @@ for a borrowed one-pass traversal without retained index storage. See the
 [segmentation compatibility profile](docs/compatibility.md#grapheme-segmentation)
 and [cursor benchmark](benchmarks/README.md#grapheme-cursor-index).
 
+- [Nix development](docs/nix.md) — optional Nix flake shell and its relationship to Pixi.
+
 ## Development
 
-Install [Pixi](https://pixi.sh/), then run:
+Install [Pixi](https://pixi.sh/), or use the optional [Nix development shell](docs/nix.md) to provide the host tools and native libraries. Nix does not replace Pixi: the exact Mojo compiler and Conda dependencies remain pinned by pixi.lock.
+
+With Nix:
+
+```sh
+nix develop
+pixi install --locked
+pixi run --locked check
+pixi run --locked example
+```
+
+Without Nix:
 
 ```sh
 pixi install --locked
-pixi run check
-pixi run example
+pixi run --locked check
+pixi run --locked example
 ```
 
 The exact stable Mojo compiler and all development dependencies are captured in
@@ -191,6 +204,7 @@ experimental `0.x` series.
 - `benchmarks/`: reproducible methodology and later benchmark programs
 - `docs/`: architecture, design, compatibility, roadmap, and release policy
 - `conda.recipe/`: local Rattler build recipe
+- `flake.nix` and `docs/nix.md`: optional Nix development shell and setup
 
 See [the architecture](docs/architecture.md), [design principles](docs/design.md),
 [roadmap](docs/roadmap.md), and [v0.1 execution plan](docs/execution-plan.md)
