@@ -54,17 +54,21 @@ pixi run --locked format-check
 
 ## Reproducibility and updates
 
-The flake uses a Nixpkgs input on the nixos-26.11 release branch. Generate
-and commit flake.lock when first enabling Nix for this checkout:
+The flake uses a Nixpkgs input on the nixos-26.11 release branch. The
+**Lock Nix flake** GitHub Actions workflow creates and commits `flake.lock`
+when the flake definition or lock workflow is first introduced. The lockfile
+must be committed; CI deliberately skips flake evaluation until it exists.
+
+For a local bootstrap, or when updating the input deliberately:
 
 ```sh
 nix flake lock
 git add flake.lock
-git commit -m "chore(nix): lock development shell inputs"
+git commit -m "chore(nix): lock development environment"
 ```
 
-Update the Nixpkgs input deliberately, review the resulting lockfile diff, and
-commit it:
+Review the resulting lockfile diff before committing it. To update the
+Nixpkgs input deliberately, use:
 
 ```sh
 nix flake update nixpkgs
