@@ -3,9 +3,6 @@ name: Lock Nix flake
 on:
   push:
     branches: [main, milestone/mojo-1.2.0, feature/nix-ci]
-    paths:
-      - flake.nix
-      - .github/workflows/lock-nix.yml
   workflow_dispatch:
 
 permissions:
