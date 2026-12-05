@@ -9,6 +9,23 @@ permissions:
   contents: read
 
 jobs:
+  lock:
+    name: Resolve compiler lock
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: prefix-dev/setup-pixi@d3f436a425481402e6a95a1d1fc10331c708cd9e # v0.10.2
+        with:
+          pixi-version: v0.76.2
+          cache: true
+      - name: Resolve and export Pixi lock
+        run: pixi lock
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: mojo-1.2.0-pixi-lock
+          path: pixi.lock
+          if-no-files-found: error
+
   check:
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
