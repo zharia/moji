@@ -5,6 +5,13 @@ and uses semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+
+- Upgrade the exact compiler and precompiled package contract to Mojo 1.2.0;
+  the corresponding compiler-specific package version is `0.2.0`.
+- Preserve the Mojo 1.0.0 Unicode compatibility profile and establish an
+  independently validated Mojo 1.2.0 profile.
+
 ### Added
 
 - `GraphemeBoundaryIndex` for owned immutable text with O(1) cluster-to-byte
@@ -55,5 +62,5 @@ and uses semantic versioning.
 - Merge every transitively connected source-range component while preserving
   contributor order and one-byte gaps in `MappedText` queries.
 
-[Unreleased]: https://github.com/Ameyanagi/moji/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/Ameyanagi/moji/releases/tag/v0.1.0
+[Unreleased]: https://github.com/zharia/moji/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/zharia/moji/releases/tag/v0.1.0
